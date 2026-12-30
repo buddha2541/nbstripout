@@ -52,7 +52,7 @@ index a853fee..3d27d44 100644
 +++ b/tests/test_git_integration.py
 @@ -45,6 +45,81 @@ def test_install_different_python(pytester: pytest.Pytester):
      assert sys.executable not in config['diff "ipynb"']['textconv']
- 
+ +
  
 +@pytest.mark.parametrize(
 +    'flags, expected_flags',
@@ -62,7 +62,7 @@ index a853fee..3d27d44 100644
 +        (['--keep-count', '--keep-output'], ['--keep-count', '--keep-output']),
 +    ],
 +)
-def test_install_persists_keep_flags(pytester: pytest.Pytester, flags: list[str], expected_flags: list[str]):
++def test_install_persists_keep_flags(pytester: pytest.Pytester, flags: list[str], expected_flags: list[str]):
 +    pytester.run('git', 'init')
 +    assert pytester.run('nbstripout', '--install', *flags).ret == 0
 +    assert pytester.run('nbstripout', '--is-installed').ret == 0
@@ -81,7 +81,7 @@ def test_install_persists_keep_flags(pytester: pytest.Pytester, flags: list[str]
 +    assert textconv.split(' -m nbstripout -t ')[1].split() == expected_flags
 +
 +
-def test_git_diff_install_keep_output(pytester: pytest.Pytester):
++def test_git_diff_install_keep_output(pytester: pytest.Pytester):
 +    pytester.run('git', 'init')
 +    pytester.run('git', 'config', '--local', 'filter.nbstripout.extrakeys', ' ')
 +    assert pytester.run('nbstripout', '--install', '--keep-output').ret == 0
@@ -103,7 +103,7 @@ def test_git_diff_install_keep_output(pytester: pytest.Pytester):
 +    assert '"aou\\n"' in r.stdout.str()
 +
 +
-def test_git_diff_install_keep_count(pytester: pytest.Pytester):
++def test_git_diff_install_keep_count(pytester: pytest.Pytester):
 +    pytester.run('git', 'init')
 +    pytester.run('git', 'config', '--local', 'filter.nbstripout.extrakeys', ' ')
 +    assert pytester.run('nbstripout', '--install', '--keep-count').ret == 0
