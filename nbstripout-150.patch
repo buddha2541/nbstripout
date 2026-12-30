@@ -30,7 +30,7 @@ index c7582fb..84c8275 100644
          print('Installation failed: git is not on path!', file=sys.stderr)
 @@ -568,7 +577,16 @@ def main():
          install_location = INSTALL_LOCATION_LOCAL
- 
+  
      if args.install:
 -        raise SystemExit(install(git_config, install_location, python=args._python, attrfile=args.attributes))
 +        raise SystemExit(
