@@ -30,7 +30,7 @@ index c7582fb..84c8275 100644
          print('Installation failed: git is not on path!', file=sys.stderr)
 @@ -568,7 +577,16 @@ def main():
          install_location = INSTALL_LOCATION_LOCAL
-  
+ 
      if args.install:
 -        raise SystemExit(install(git_config, install_location, python=args._python, attrfile=args.attributes))
 +        raise SystemExit(
@@ -50,10 +50,10 @@ diff --git a/tests/test_git_integration.py b/tests/test_git_integration.py
 index a853fee..3d27d44 100644
 --- a/tests/test_git_integration.py
 +++ b/tests/test_git_integration.py
-@@ -45,4 +45,81 @@ def test_install_different_python(pytester: pytest.Pytester):
+@@ -45,6 +45,81 @@ def test_install_different_python(pytester: pytest.Pytester):
      assert sys.executable not in config['diff "ipynb"']['textconv']
- +
- +
+ 
+ 
 +@pytest.mark.parametrize(
 +    'flags, expected_flags',
 +    [
